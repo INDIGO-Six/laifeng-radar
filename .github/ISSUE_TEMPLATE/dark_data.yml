@@ -1,0 +1,29 @@
+name: "📝 市井暗数据采风（招工/菜价/爆料）"
+description: "在手机上随手录一条来凤街头招工、早市菜价、学校动态或靠谱师傅信息，明早 06:30 AI 自动写进公众号文章"
+title: "[采风] "
+labels: ["dark-data"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "情报分类"
+      options:
+        - "早市菜价/特产行情"
+        - "街头招工/门面转让"
+        - "摆摊/学校/突发人流"
+        - "靠谱师傅/本地避坑"
+        - "停水停电/修路封道"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: "具体内容（支持直接粘贴手机拍的招工纸条图片、语音转文字或本地群消息）"
+      placeholder: "例如：今天中心菜场猪肉 13 块，本地青菜降到 2 块；或者直接点下方上传招工纸条照片..."
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: "涉及乡镇或具体地点（选填）"
+      placeholder: "例如：翔凤镇凤翔大道 / 百福司镇 / 来凤一中门口"
