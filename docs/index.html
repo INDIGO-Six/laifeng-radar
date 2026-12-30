@@ -11,8 +11,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       color: #1f2d3d;
     }
-    .container { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 820px) { .container { grid-template-columns: 340px 1fr; align-items: start; } }
+    .container { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 840px) { .container { grid-template-columns: 370px 1fr; align-items: start; } }
     .card {
       background: #ffffff; border-radius: 12px; padding: 18px;
       box-shadow: 0 2px 12px rgba(15, 81, 50, 0.08);
@@ -71,93 +71,59 @@
         <div class="meta">日期：2026-12-30 · 引擎：llm:deepseek-chat</div>
       </div>
 
+      
+    <div style="background:#fff9db;border:1px solid #ffd43b;
+                border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+      <div style="font-size:14px;font-weight:700;color:#7c5c00;margin-bottom:8px;">
+        🛡️ 🟡 黄灯：校验基本通过，存在气象分歧或轻度提示，建议花 10 秒看一眼再发
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#343a40;">
+        <li><strong>⚠️ 气象多源交叉验证</strong>：已连通 3 源（中国天气(来凤站) / 欧洲ECMWF / 美国NOAA-GFS）；其中 2026-12-31, 2027-01-01, 2027-01-02 存在预报分歧</li><li><strong>✅ 气象分歧诚实披露</strong>：正文已按核验结果提醒气象分歧或稳妥防雨建议</li><li><strong>✅ 政务公告时效与正文核验</strong>：已核查 0 个来凤子栏目，保留近效期公告 0 条（含正文摘要 0 条），自动拦截过期旧帖 0 条</li><li><strong>✅ 市井暗数据时效门禁</strong>：有效暗数据 0 条（实拍/核实 0 条），已淘汰超期旧情报 0 条</li><li><strong>✅ 防编造手机号核查</strong>：未发现模型擅自编造的手机号</li><li><strong>✅ 农历日期准确性核查</strong>：命中准确农历（今 冬月廿二 / 明 冬月廿三）</li><li><strong>✅ 去 AI 味口语扫描</strong>：零官话套话，符合接地气市井口吻</li>
+      </ul>
+    </div>
+    
+
       <button class="btn-primary" onclick="copyWechatRichText()">🟢 一键复制公众号排版正文</button>
-      <button class="btn-primary btn-orange" onclick="copyPlainText("来凤老乡看过来！今天革勒车、绿水赶场，明后天大河、漫水接着赶。元旦喜宴扎堆，热饮手套袜子好卖，周六有小雪记得带雨棚。菜价招工也整理好了👇")">🟠 一键复制小助手朋友圈文案</button>
-      <button class="btn-primary btn-gray" onclick="copyPlainText("今天革勒车、绿水赶场，明后天大河、漫水接着赶。气温马上跌到7度，元旦喜宴扎堆，热饮、手套袜子、雨具得提前备，冷饮少拿。早市菜价和招工信息也整理好了。")">📋 复制文章摘要</button>
+      <button class="btn-primary btn-orange" onclick="copyPlainText("今儿冬月廿二，革勒车、绿水赶场，天气多源一致放心出摊。明起气温有分歧，元旦后可能下雨，摊主备好雨布。校门口16点有接送高峰。早市菜价待补充，拍到招工纸条发我👇")">🟠 一键复制小助手朋友圈文案</button>
+      <button class="btn-primary btn-gray" onclick="copyPlainText("今天冬月廿二，革勒车、绿水赶场，天气多源一致适合出摊。明起气温有分歧，元旦后可能下雨，摊主备好雨布，校门口16点有接送高峰。早市菜价待补充，欢迎爆料。")">📋 复制文章摘要</button>
 
       <div class="section-label">🔵 备选标题（点哪条复制哪条）</div>
-      <button class="title-chip" onclick="copyPlainText("来凤人注意：明后天降温，摆摊的抓紧换货", this)"><span class="badge">备选 1</span> 来凤人注意：明后天降温，摆摊的抓紧换货</button><button class="title-chip" onclick="copyPlainText("革勒车赶场！早市菜价+元旦人流，摊主必看", this)"><span class="badge">备选 2</span> 革勒车赶场！早市菜价+元旦人流，摊主必看</button><button class="title-chip" onclick="copyPlainText("来凤老乡：腊月前最后几个场，多备这些货", this)"><span class="badge">备选 3</span> 来凤老乡：腊月前最后几个场，多备这些货</button>
+      <button class="title-chip" onclick="copyPlainText("冬月廿二赶革勒车绿水，明起降温带雨布", this)"><span class="badge">备选 1</span> 冬月廿二赶革勒车绿水，明起降温带雨布</button><button class="title-chip" onclick="copyPlainText("来凤人注意：元旦前天气有变，出摊备货看这里", this)"><span class="badge">备选 2</span> 来凤人注意：元旦前天气有变，出摊备货看这里</button><button class="title-chip" onclick="copyPlainText("老乡，今儿赶场去不去？明儿校门口有搞头", this)"><span class="badge">备选 3</span> 老乡，今儿赶场去不去？明儿校门口有搞头</button>
 
       <div class="section-label">💬 个人号「来凤小助手」朋友圈转发语</div>
-      <div class="box">来凤老乡看过来！今天革勒车、绿水赶场，明后天大河、漫水接着赶。元旦喜宴扎堆，热饮手套袜子好卖，周六有小雪记得带雨棚。菜价招工也整理好了👇</div>
+      <div class="box">今儿冬月廿二，革勒车、绿水赶场，天气多源一致放心出摊。明起气温有分歧，元旦后可能下雨，摊主备好雨布。校门口16点有接送高峰。早市菜价待补充，拍到招工纸条发我👇</div>
 
       <div class="section-label">🎨 封面图画面灵感（2.35:1）</div>
-      <div class="box" style="background:#f1f3f5;border-color:#dee2e6;color:#495057;">湖北恩施来凤县冬季清晨的乡镇集市，阴天薄雾，老街青石板路，摊主穿着厚棉袄在摆摊卖热汤粉面和烤红薯，蒸笼冒着白气，旁边竹筐里放着霜打青菜和萝卜，远处有赶场老乡背着背篓，画面温暖有烟火气，色调偏冷但食物热气突出，2.35:1 宽幅构图，写实摄影风格。</div>
+      <div class="box" style="background:#f1f3f5;border-color:#dee2e6;color:#495057;">湖北来凤县冬日清晨的乡镇集市，薄雾笼罩老街，摊主们支起热气腾腾的汤粉摊和烤红薯炉，老乡们穿着厚棉衣赶场，背景有来凤标志性的喀斯特山峦和酉水河，画面温暖有烟火气，2.35:1宽幅构图，写实摄影风格</div>
 
       <div class="section-label">📚 近期归档</div>
-      <ul class="archive-list"><li><a href="archive/2026-12-30.html"><strong>2026-12-30</strong> · 来凤人注意：明后天降温，摆摊的抓紧换货</a></li></ul>
+      <ul class="archive-list"><li><a href="archive/2026-12-30.html"><strong>2026-12-30</strong> · 冬月廿二赶革勒车绿水，明起降温带雨布</a></li></ul>
     </aside>
 
     <main class="card">
       <div class="phone-frame">
-        <h2 class="phone-title">来凤人注意：明后天降温，摆摊的抓紧换货</h2>
+        <h2 class="phone-title">冬月廿二赶革勒车绿水，明起降温带雨布</h2>
         <div class="phone-sub">来凤市井雷达 · 2026-12-30</div>
-        <div id="wechat-article-content"><section style="font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.85;color:#2c3e50;letter-spacing:0.4px;padding:4px 2px;"><h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">今天赶场 + 天气，先看这张表</h2>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">老乡们，今天是12月30号，周三，冬月廿二。早上出门是不是觉得风刮脸？阴天，县城最高12度，最低不到3度，湿冷湿冷的。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天赶场的地方：<strong style="color:#c92a2a;font-weight:700;">革勒车镇</strong>（农历逢二、五、八，老街集镇上午8点到12点最热闹）、<strong style="color:#c92a2a;font-weight:700;">绿水镇</strong>（近郊老集镇，具体尾数老乡们按实际来）。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">明天12月31号，周四，冬月廿三，赶场换地方：<strong style="color:#c92a2a;font-weight:700;">大河镇</strong>（山货农副产品多）、<strong style="color:#c92a2a;font-weight:700;">漫水乡</strong>。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">后天元旦，1月1号，<strong style="color:#c92a2a;font-weight:700;">百福司镇、旧司镇、三胡乡</strong>三个场同时开，加上县城广场步行街人多，摊主们得提前盘算人手。</p>
-<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">未来三天天气和摆摊信号</h3>
-<table style="width:100%;border-collapse:collapse;margin:14px 0 18px 0;font-size:14px;border:1px solid #dee2e6;">
-<thead>
-<tr>
-<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">日期</th>
-<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">天气</th>
-<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">气温</th>
-<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">摆摊建议</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">12.30 周三</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">阴</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">3~13℃</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">正常出摊，热食热饮好卖</td>
-</tr>
-<tr style="background:#f8fbf9;">
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">12.31 周四</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">阴</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">3~13℃</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">正常出摊，校门口下午4点后人多</td>
-</tr>
-<tr>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1.1 周五</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">阴</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">4~8℃</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">降温明显，热汤粉面、烤红薯、手套袜子多备</td>
-</tr>
-<tr style="background:#f8fbf9;">
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1.2 周六</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">小雪/毛毛雨</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">2~9℃</td>
-<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">带雨棚防雨布，冷饮减量，雨具防滑鞋袜备上</td>
-</tr>
-</tbody>
-</table>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">交叉推理：赶场 + 学校 + 黄历，货该怎么备</h2>
-<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">今天（12.30）革勒车、绿水场</h3>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">天气阴，没雨，全天能摆。早晚只有3度左右，<strong style="color:#c92a2a;font-weight:700;">热汤粉面、烤红薯、热饮</strong>是硬通货。革勒车老街上午人多，建议8点前到位，12点后收摊。绿水近郊，下午可以多守一会儿。</p>
-<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">明天（12.31）大河、漫水场 + 元旦放学</h3>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">大河镇山货多，赶场的老乡们可以顺带收点干菜、土鸡。漫水乡场小，别压太多货。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">重点来了</strong>：明天来凤城区中小学元旦放假前夕，下午4点到6点校门口接娃的家长扎堆。<strong style="color:#c92a2a;font-weight:700;">烤肠、热饮、文具小礼、冬季手套袜子</strong>摆到校门口附近，比平时多备三成。</p>
-<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">后天（1.1）三场齐开 + 黄历好日子</h3>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">黄历上写着宜「嫁娶、移徙、入宅」。县城和乡镇喜宴、搬家扎堆，<strong style="color:#c92a2a;font-weight:700;">鲜花、气球、烟酒副食、代驾、酒席零工</strong>需求往上走。百福司、旧司、三胡三个场同时开，摊主们得提前分好人手，别顾此失彼。</p>
-<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">大后天（1.2）小雪预警</h3>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">周六有小雪或毛毛雨，降水概率七八成。<strong style="color:#c92a2a;font-weight:700;">雨棚、防雨布必须带</strong>，冷饮少拿，热食、雨具、防滑鞋袜多备。抓住上午雨歇窗口出摊，下午看情况收早一点。</p>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">早市菜价和招工（老乡爆料，仅供参考）</h2>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">中心农贸市场早市行情：前腿猪肉13.5元/斤左右，排骨18元/斤，本地霜打青菜2.5元/斤，萝卜1.5元/斤，活土鸡28元/斤。<strong style="color:#c92a2a;font-weight:700;">7点半以后叶子菜摊主普遍让价</strong>，买菜的可以晚点去。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">凤翔大道有粉面馆招早班阿姨，6点到下午1点半，包两餐，月薪2800到3200，手脚麻利的直接到店看活。</p>
-<blockquote style="margin:14px 0 18px 0;padding:12px 14px;background:#fff8eb;border-left:4px solid #f59f00;border-radius:4px;color:#5c4316;font-size:15px;line-height:1.75;">
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">以上菜价和招工信息是老乡爆料示例，具体以实际为准。你身边有新鲜菜价、招工、停水停电消息，<strong style="color:#c92a2a;font-weight:700;">后台留言或加小助手爆料</strong>，一经采用发红包。</p>
-</blockquote>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">最后提醒</h2>
+        <div id="wechat-article-content"><section style="font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.85;color:#2c3e50;letter-spacing:0.4px;padding:4px 2px;"><h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">今儿冬月廿二，赶场去革勒车、绿水</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">老乡们，今天是2026年12月30日，周三，农历冬月廿二。明儿12月31日，周四，农历冬月廿三。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今儿赶场的地方是<strong style="color:#c92a2a;font-weight:700;">革勒车镇</strong>和<strong style="color:#c92a2a;font-weight:700;">绿水镇</strong>。革勒车老街集镇上午8点到12点最热闹，绿水老集镇也开市。县城正兴农贸市场、步行街天天有，早市6点到10点半最旺。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">天气：今儿放心出摊，明起要留神</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">三源气象（中国天气来凤站、欧洲ECMWF、美国NOAA-GFS）交叉核验过了。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">今天（12月30日）多源一致：阴天，没得明显降雨。</strong> 县城2.7~16℃，革勒车3.5~11.9℃，绿水3.8~12.2℃。放心出摊，全天正常搞。早晚偏冷，热汤粉面、烤红薯、热饮、手套袜子好卖。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">明天（12月31日）有分歧，要听仔细：</strong> 中国天气报霾，气温8~13℃；欧洲ECMWF报阴，3.8~12.3℃；美国NOAA-GFS报阴，6.7~10.5℃。三家都没报明显降雨，但气温差得远，早上可能冷到4℃左右。<strong style="color:#c92a2a;font-weight:700;">稳妥建议：</strong> 明儿出摊带件厚衣服，热饮多备点，防雨布也带上，以防万一。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">元旦（1月1日）和1月2日也有分歧：</strong> 1月1日美国模型报毛毛雨，欧洲报阴；1月2日三家都报有雨（小雨或毛毛雨），气温可能降到2℃左右。<strong style="color:#c92a2a;font-weight:700;">摊主们注意：</strong> 元旦后两天带好雨棚防雨布，备货转向热食、雨具、厚袜子，冷饮减量。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">明儿校门口有搞头</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">12月31日是元旦放假前夕，来凤城区中小学放学接送高峰在<strong style="color:#c92a2a;font-weight:700;">16:00-18:00</strong>。校门口家长集中，适合卖热饮、烤肠、文具小礼、冬季手套袜子。有娃的摊主可以掐着点去。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">早市菜价和招工：今日街头采风待补充</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今儿早市肉菜、藤茶、特产行情，还有门口招工纸条，暂时没得老乡爆料。<strong style="color:#c92a2a;font-weight:700;">欢迎拍你家门口招工纸条、早市菜价发【来凤小助手】，免费帮你上榜！</strong> 你一张照片，可能就帮到另一个老乡。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">元旦后赶场预告</h2>
 <ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">今天革勒车、绿水赶场，明早大河、漫水，别跑错场。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">明下午4点后校门口人多，热饮烤肠手套袜子备足。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">元旦喜宴搬家多，烟酒副食鲜花气球有赚头。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">周六小雪，雨棚防雨布提前放车上。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">1月1日（周五）</strong>：百福司镇、旧司镇、三胡乡赶场。黄历宜嫁娶、移徙、入宅，喜宴搬家扎堆，鲜花气球代驾酒席零工需求上升。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">1月2日（周六）</strong>：革勒车镇、绿水镇赶场，同样宜嫁娶入宅。</li>
 </ul>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">天气冷，摆摊的老乡们多穿点，热汤热饭别省。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">最后提醒</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">天气有分歧的日子，老乡们以现场为准，别硬撑。有爆料线索的，记得打电话或到现场确认再行动。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">我是【来凤市井雷达】的老乡，天天在凤翔大道、中心菜市场溜达。觉得有用，转给摆摊的伙计。</p>
 <section style="margin:24px 0 8px 0;padding:14px 16px;background:#f8f9fa;border:1px solid #d3e5db;border-radius:8px;">
   <p style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#0f5132;">📍 来凤市井雷达 · 免费便民共创</p>
   <p style="margin:0;font-size:14px;line-height:1.75;color:#495057;">
