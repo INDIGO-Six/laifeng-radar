@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-30 · 来凤市井雷达工作台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px; background: #f2f5f3;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1f2d3d;
+    }
+    .container { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 820px) { .container { grid-template-columns: 340px 1fr; align-items: start; } }
+    .card {
+      background: #ffffff; border-radius: 12px; padding: 18px;
+      box-shadow: 0 2px 12px rgba(15, 81, 50, 0.08);
+    }
+    .header { margin-bottom: 14px; }
+    .header h1 { margin: 0 0 6px 0; font-size: 20px; color: #0f5132; }
+    .meta { font-size: 13px; color: #6c757d; }
+    .back-link { display: inline-block; margin-bottom: 10px; color: #0f5132; text-decoration: none; font-size: 14px; }
+    .btn-primary {
+      width: 100%; border: none; border-radius: 8px; padding: 13px 16px;
+      font-size: 16px; font-weight: 700; color: #fff; background: #198754;
+      cursor: pointer; margin-bottom: 10px; transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-orange { background: #e8590c; }
+    .btn-gray { background: #495057; font-size: 14px; padding: 10px 14px; }
+    .section-label { font-size: 13px; font-weight: 700; color: #495057; margin: 14px 0 8px 0; }
+    .title-chip {
+      width: 100%; text-align: left; background: #f8fbf9; border: 1px solid #cfe3d8;
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px;
+      color: #1f2d3d; cursor: pointer; line-height: 1.5;
+    }
+    .title-chip:hover { background: #e8f5ee; }
+    .badge {
+      display: inline-block; background: #0f5132; color: #fff; font-size: 11px;
+      padding: 1px 6px; border-radius: 4px; margin-right: 6px;
+    }
+    .box {
+      background: #fff9db; border: 1px solid #ffe066; border-radius: 8px;
+      padding: 10px 12px; font-size: 14px; line-height: 1.65; color: #493800;
+      margin-bottom: 10px; white-space: pre-wrap;
+    }
+    .phone-frame {
+      max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e9ecef;
+      border-radius: 14px; padding: 18px 16px;
+    }
+    .phone-title { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 8px 0; color: #111; }
+    .phone-sub { font-size: 13px; color: #868e96; margin-bottom: 16px; }
+    .archive-list { padding-left: 18px; margin: 0; font-size: 13.5px; line-height: 1.9; }
+    .archive-list a { color: #0f5132; text-decoration: none; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 81, 50, 0.95); color: #fff; padding: 10px 20px;
+      border-radius: 99px; font-size: 14px; opacity: 0; pointer-events: none;
+      transition: opacity .25s; z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="card">
+      
+      <div class="header">
+        <h1>📡 来凤市井雷达</h1>
+        <div class="meta">日期：2026-12-30 · 引擎：fallback_rule_engine</div>
+      </div>
+
+      <button class="btn-primary" onclick="copyWechatRichText()">🟢 一键复制公众号排版正文</button>
+      <button class="btn-primary btn-orange" onclick="copyPlainText("刚把明天的来凤赶场和天气整理好了，大河镇那边阴，摆摊的老板看下备货提醒，顺带整理了几条城区招工和菜价👇")">🟠 一键复制小助手朋友圈文案</button>
+      <button class="btn-primary btn-gray" onclick="copyPlainText("明天农历冬月廿三，大河镇、漫水乡；县城阴，3.5℃～12.3℃，降水概率 2%，附最新市井招工与早市行情。")">📋 复制文章摘要</button>
+
+      <div class="section-label">🔵 备选标题（点哪条复制哪条）</div>
+      <button class="title-chip" onclick="copyPlainText("明天大河镇赶场！阴，摆摊老乡备货看这一篇", this)"><span class="badge">备选 1</span> 明天大河镇赶场！阴，摆摊老乡备货看这一篇</button><button class="title-chip" onclick="copyPlainText("来凤每日雷达｜12-31赶场天气+早市行情与城区招工速递", this)"><span class="badge">备选 2</span> 来凤每日雷达｜12-31赶场天气+早市行情与城区招工速递</button><button class="title-chip" onclick="copyPlainText("明天出门摆摊先看一眼！来凤及周边最新赶场表与天气提醒", this)"><span class="badge">备选 3</span> 明天出门摆摊先看一眼！来凤及周边最新赶场表与天气提醒</button>
+
+      <div class="section-label">💬 个人号「来凤小助手」朋友圈转发语</div>
+      <div class="box">刚把明天的来凤赶场和天气整理好了，大河镇那边阴，摆摊的老板看下备货提醒，顺带整理了几条城区招工和菜价👇</div>
+
+      <div class="section-label">🎨 封面图画面灵感（2.35:1）</div>
+      <div class="box" style="background:#f1f3f5;border-color:#dee2e6;color:#495057;">清晨薄雾中的湖北恩施来凤县城早市集市，热气腾腾的早餐摊与新鲜蔬菜，温暖接地气的写实摄影风格，横版 2.35:1</div>
+
+      <div class="section-label">📚 近期归档</div>
+      <ul class="archive-list"><li><a href="archive/2026-12-30.html"><strong>2026-12-30</strong> · 明天大河镇赶场！阴，摆摊老乡备货看这一篇</a></li></ul>
+    </aside>
+
+    <main class="card">
+      <div class="phone-frame">
+        <h2 class="phone-title">明天大河镇赶场！阴，摆摊老乡备货看这一篇</h2>
+        <div class="phone-sub">来凤市井雷达 · 2026-12-30</div>
+        <div id="wechat-article-content"><section style="font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.85;color:#2c3e50;letter-spacing:0.4px;padding:4px 2px;"><blockquote style="margin:14px 0 18px 0;padding:12px 14px;background:#fff8eb;border-left:4px solid #f59f00;border-radius:4px;color:#5c4316;font-size:15px;line-height:1.75;">
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">早上好，来凤的老乡！今天是 <strong style="color:#c92a2a;font-weight:700;">2026-12-30（周三 · 农历冬月廿二）</strong>，本期栏目：<strong style="color:#c92a2a;font-weight:700;">周三·早市菜价与山货行情</strong>。</p>
+</blockquote>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">一、明日赶场与摆摊天气雷达</h2>
+<ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">明日日期</strong>：2026-12-31（周四 · 农历冬月廿三）</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">重点赶场乡镇</strong>：大河镇、漫水乡</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">县城明日天气</strong>：阴，3.5℃～12.3℃，降水概率 2%</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">出摊备货建议</strong>：降水概率低，适合全天正常出摊与早夜市经营；早晚湿冷刺骨，热汤粉面/烤红薯/保暖手套袜子/热饮最好卖</li>
+</ul>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">近期全县赶场与天气速查表</h3>
+<table style="width:100%;border-collapse:collapse;margin:14px 0 18px 0;font-size:14px;border:1px solid #dee2e6;">
+<thead>
+<tr>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">日期</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">农历</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">赶场乡镇</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">县城天气 / 气温</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">12-30 周三</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿二</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">革勒车镇、绿水镇</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">阴 2.8~12.6℃</td>
+</tr>
+<tr style="background:#f8fbf9;">
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">12-31 周四</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿三</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">大河镇、漫水乡</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">阴 3.5~12.3℃</td>
+</tr>
+<tr>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">01-01 周五</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿四</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">百福司镇、旧司镇、三胡乡</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">阴 4.0~7.5℃</td>
+</tr>
+<tr style="background:#f8fbf9;">
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">01-02 周六</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿五</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">革勒车镇、绿水镇</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">小雪 1.8~9.1℃</td>
+</tr>
+</tbody>
+</table>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">二、校园人流与本地好日子提醒</h2>
+<ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">12-31 · 来凤城区中小学（元旦放假前夕）</strong>：放学接送高峰与节日离校人流。💡 校门口 16:00-18:00 接送家长集中，适合热饮、烤肠、文具小礼、冬季手套袜子</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">01-01 · 全县元旦假期首日</strong>：广场与步行街休闲人流集中。💡 亲子消费和返乡探亲人流增多，适合体育中心广场与酉水河畔夜市</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">01-01（农历冬月廿四）</strong>：传统黄历宜「嫁娶、移徙、入宅」，县城及乡镇易出现喜宴、搬家扎堆，鲜花、气球、代驾、酒席零工及烟酒副食需求上升。</li>
+</ul>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">三、来凤市井活情报（早市菜价 / 招工 / 爆料）</h2>
+<ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">【早市菜价】中心农贸市场早市行情实测（示例数据，随时可删改）</strong>：前腿猪肉 13.5 元/斤，排骨 18 元/斤；本地霜打青菜 2.5 元/斤，萝卜 1.5 元/斤，活土鸡 28 元/斤；早市 7 点半后叶子菜摊主普遍开始让价。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">【街头招工】凤翔大道粉面馆招早班阿姨（示例数据）</strong>：工作时间 06:00-13:30，包早午两餐，月薪 2800-3200 元，要求手脚麻利、家住县城附近优先，直接到店看活（真实发布前请替换为扫街实拍信息）。</li>
+</ul>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">四、本地最新政务与便民动态</h2>
+<ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">【来凤藤茶 茶引未来】来凤“茶二代”，守护一株藤兴一方产业（来源：来凤县人民政府门户网站-最新公告与要闻）</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">我县营商环境观察员开展深度体验暗访活动（来源：来凤县人民政府门户网站-最新公告与要闻）</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">恩施州农业农村局（来源：来凤县人民政府门户网站-最新公告与要闻）</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">【提能力 转作风 促实干】王兵主持召开县“四大家...（来源：来凤县人民政府门户网站-最新公告与要闻）</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">恩施州委专题研究全州重点领域风险隐患群防群治工作（来源：来凤县人民政府门户网站-最新公告与要闻）</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">州委常委会（扩大）会议暨州委经济工作座谈会召开 ...（来源：来凤县人民政府门户网站-最新公告与要闻）</li>
+</ul>
+<hr style="border:none;border-top:1px dashed #ced4da;margin:22px 0;"/>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">📢 实用小提示</h3>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">如果你在来凤开小店、摆摊，或者门口贴了招工/门面转让纸条，直接拍张照发给【来凤小助手】，我们免费帮你在下期汇总里发出去，顺带还能免费帮你用 AI 出几条朋友圈带货文案！</p>
+<section style="margin:24px 0 8px 0;padding:14px 16px;background:#f8f9fa;border:1px solid #d3e5db;border-radius:8px;">
+  <p style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#0f5132;">📍 来凤市井雷达 · 免费便民共创</p>
+  <p style="margin:0;font-size:14px;line-height:1.75;color:#495057;">
+    觉得有用请点个<strong>「赞」</strong>和<strong>「在看」</strong>，转发给身边的摊主或家人！<br/>
+    有招工转让、早市便宜菜、或想免费体验<strong>拍照生成朋友圈文案 / 大白话看体检单</strong>，欢迎在公众号后台留言或添加【来凤小助手】微信。
+  </p>
+</section>
+</section></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">已复制到剪贴板</div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    async function copyPlainText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('✅ 已复制文本，直接去微信粘贴即可');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✅ 已复制文本');
+      }
+    }
+
+    async function copyWechatRichText() {
+      const node = document.getElementById('wechat-article-content');
+      const htmlStr = node.innerHTML;
+      const plainStr = node.innerText;
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const blobHtml = new Blob([htmlStr], { type: 'text/html' });
+          const blobText = new Blob([plainStr], { type: 'text/plain' });
+          await navigator.clipboard.write([new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })]);
+          showToast('✅ 已复制带排版正文！请直接粘贴到微信公众号编辑器');
+          return;
+        }
+      } catch (e) {}
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      showToast('✅ 已复制带排版正文！请直接粘贴到微信公众号编辑器');
+    }
+  </script>
+</body>
+</html>
