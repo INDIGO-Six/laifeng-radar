@@ -160,9 +160,9 @@ def build_fallback_article(payload: dict[str, Any]) -> dict[str, Any]:
 
 def generate_daily_article(payload: dict[str, Any]) -> dict[str, Any]:
     """调用 OpenAI 兼容大模型生成文章；若未配置 Key 或请求失败则自动降级。"""
-    api_key = os.getenv("LLM_API_KEY", "").strip()
-    base_url = os.getenv("LLM_BASE_URL", "https://api.deepseek.com/v1").strip().rstrip("/")
-    model = os.getenv("LLM_MODEL", "deepseek-chat").strip()
+    api_key = (os.getenv("LLM_API_KEY") or "").strip()
+    base_url = (os.getenv("LLM_BASE_URL") or "").strip().rstrip("/") or "https://api.deepseek.com/v1"
+    model = (os.getenv("LLM_MODEL") or "").strip() or "deepseek-chat"
 
     if not api_key:
         print("[ai_editor] 未检测到 LLM_API_KEY，启用内置规则引擎兜底成稿。")
