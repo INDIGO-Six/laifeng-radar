@@ -1,17 +1,38 @@
 {
   "rss_feeds": [
     {
-      "name": "湖北民生/本地资讯参考（可替换为你的 WeWe-RSS 来凤公众号聚合源）",
+      "name": "来凤本地公众号聚合源（可选：填入你的 WeWe-RSS 地址并改为 enabled: true）",
       "url": "",
+      "max_age_days": 7,
       "enabled": false
     }
   ],
   "web_pages": [
     {
-      "name": "来凤县人民政府门户网站-最新公告与要闻",
+      "name": "来凤县政府-通知公告",
+      "url": "http://www.laifeng.gov.cn/xxgk/gkml/tzgg/",
+      "keywords": ["停水", "停电", "封道", "修路", "招聘", "补贴", "考试", "义诊", "公告", "通告", "农药", "农业", "医保", "社保", "补助", "藤茶", "招生"],
+      "max_items": 6,
+      "max_age_days": 15,
+      "fetch_detail": true,
+      "enabled": true
+    },
+    {
+      "name": "来凤县政府-民生专题",
+      "url": "http://www.laifeng.gov.cn/xxgk/gkml/shgysy/jk/",
+      "keywords": ["停水", "停电", "医保", "养老", "补贴", "救助", "就业", "招聘", "教育", "医疗", "疫苗", "义诊", "公告", "通知"],
+      "max_items": 4,
+      "max_age_days": 15,
+      "fetch_detail": true,
+      "enabled": true
+    },
+    {
+      "name": "来凤县政府-首页要闻补充",
       "url": "http://www.laifeng.gov.cn/",
-      "keywords": ["停水", "停电", "封道", "修路", "招聘", "补贴", "考试", "义诊", "公告", "通告", "集市", "活动", "天气", "预警", "农业", "藤茶"],
-      "max_items": 8,
+      "keywords": ["停水", "停电", "封道", "修路", "招聘", "补贴", "考试", "义诊", "天气", "预警", "藤茶", "凤头姜", "集市", "活动"],
+      "max_items": 4,
+      "max_age_days": 7,
+      "fetch_detail": true,
       "enabled": true
     }
   ]
