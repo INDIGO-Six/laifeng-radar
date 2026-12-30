@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元旦天气特稿（带折线图）· 一键复制到微信工作台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px; background: #f2f5f3;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1f2d3d;
+    }
+    .container { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 840px) { .container { grid-template-columns: 350px 1fr; align-items: start; } }
+    .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 2px 12px rgba(15,81,50,0.08); }
+    h1 { margin: 0 0 6px 0; font-size: 20px; color: #0f5132; }
+    .meta { font-size: 13px; color: #6c757d; margin-bottom: 14px; }
+    .btn {
+      display: block; width: 100%; border: none; border-radius: 8px; padding: 13px 16px;
+      font-size: 15.5px; font-weight: 700; color: #fff; background: #198754;
+      cursor: pointer; margin-bottom: 10px; text-align: center; text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-orange { background: #e8590c; }
+    .btn-blue { background: #1971c2; font-size: 14px; padding: 10px 14px; }
+    .btn-gray { background: #495057; font-size: 14px; padding: 10px 14px; }
+    .section-label { font-size: 13px; font-weight: 700; color: #495057; margin: 14px 0 8px 0; }
+    .title-chip {
+      width: 100%; text-align: left; background: #f8fbf9; border: 1px solid #cfe3d8;
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px;
+      color: #1f2d3d; cursor: pointer; line-height: 1.5;
+    }
+    .badge {
+      display: inline-block; background: #0f5132; color: #fff; font-size: 11px;
+      padding: 1px 6px; border-radius: 4px; margin-right: 6px;
+    }
+    .box {
+      background: #fff9db; border: 1px solid #ffe066; border-radius: 8px;
+      padding: 10px 12px; font-size: 14px; line-height: 1.65; color: #493800;
+      margin-bottom: 10px; white-space: pre-wrap;
+    }
+    .tip {
+      background: #e6fcf5; border: 1px solid #63e6be; border-radius: 8px;
+      padding: 10px 12px; font-size: 12.5px; line-height: 1.65; color: #087f5b; margin-bottom: 14px;
+    }
+    .phone-frame {
+      max-width: 500px; margin: 0 auto; background: #fff; border: 1px solid #e9ecef;
+      border-radius: 14px; padding: 20px 18px;
+    }
+    .phone-title { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 8px 0; color: #111; }
+    .phone-sub { font-size: 13px; color: #868e96; margin-bottom: 16px; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 81, 50, 0.95); color: #fff; padding: 10px 20px;
+      border-radius: 99px; font-size: 14px; opacity: 0; pointer-events: none;
+      transition: opacity .25s; z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="card">
+      <h1>🌦️ 来凤元旦天气特稿</h1>
+      <div class="meta">广州本地宝风 · 含三源核验高清折线图</div>
+
+      <div class="tip">
+        ✅ 点下方绿色按钮即可<strong>连文字、表格带天气折线图</strong>一起复制，直接 Ctrl+V 粘贴到微信公众号编辑器，微信会自动把折线图转存到你的素材库！
+      </div>
+
+      <button class="btn" onclick="copyWechatRichText()">🟢 一键复制整篇微信排版（含折线图）</button>
+      <a class="btn btn-blue" href="./weather_20261231.png" download="来凤未来7天气温走势图.png">📥 单独下载高清天气折线图（备用）</a>
+      <button class="btn btn-orange" onclick="copyPlainText("刚把来凤元旦3天加下周小寒的天气核对了一遍，跨年和1号基本没雨，但2号周六和5号小寒都要下雨降温！打算回老家吃酒、去乡镇赶场或者摆摊的老乡，出门前花1分钟看一眼👇")">🟠 一键复制小助手朋友圈文案</button>
+      <button class="btn btn-gray" onclick="copyPlainText("元旦假期来凤先阴后雨再转多云！1月2日和1月5日（小寒）两波小雨上线，早晚和乡镇高海拔更冷，出门带伞别穿少了。")">📋 复制公众号摘要</button>
+
+      <div class="section-label">🔵 备选标题（点哪条复制哪条）</div>
+      <button class="title-chip" onclick="copyPlainText("来凤人注意！元旦天气定了，这天下雨+湿冷！附跨年及未来7天预报")"><span class="badge">备选 1</span> 来凤人注意！元旦天气定了，这天下雨+湿冷！附跨年及未来7天预报</button><button class="title-chip" onclick="copyPlainText("最低直逼2℃？元旦假期来凤下不下雨、哪天最冷，一文看清！")"><span class="badge">备选 2</span> 最低直逼2℃？元旦假期来凤下不下雨、哪天最冷，一文看清！</button><button class="title-chip" onclick="copyPlainText("明天跨年！来凤元旦3天+小寒天气出炉，出门、赶场、摆摊先看一眼")"><span class="badge">备选 3</span> 明天跨年！来凤元旦3天+小寒天气出炉，出门、赶场、摆摊先看一眼</button>
+
+      <div class="section-label">💬 个人号「来凤小助手」朋友圈转发语</div>
+      <div class="box">刚把来凤元旦3天加下周小寒的天气核对了一遍，跨年和1号基本没雨，但2号周六和5号小寒都要下雨降温！打算回老家吃酒、去乡镇赶场或者摆摊的老乡，出门前花1分钟看一眼👇</div>
+    </aside>
+
+    <main class="card">
+      <div class="phone-frame">
+        <h2 class="phone-title">来凤人注意！元旦天气定了，这天下雨+湿冷！附跨年及未来7天预报</h2>
+        <div class="phone-sub">来凤市井雷达 · 2026-12-30</div>
+        <div id="wechat-article-content"><section style="font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.85;color:#2b2b2b;letter-spacing:0.5px;padding:4px 2px;">
+
+  <p style="margin:0 0 14px 0;">明天就是 2026 年最后一天了！</p>
+
+  <p style="margin:0 0 14px 0;">元旦 3 天假期马上就到，来凤的老乡们，是不是已经在盘算着回老家吃杀猪饭、去乡镇赶场、过龙山逛街，或者趁着假期摆摊多赚点零花钱？</p>
+
+  <p style="margin:0 0 16px 0;">出门前，先把未来一周的天气摸清楚——</p>
+
+  <section style="margin:14px 0 22px 0;padding:14px 16px;background:#fff8eb;border-left:4px solid #f08c00;border-radius:6px;color:#4a3509;font-size:15.5px;line-height:1.8;">
+    <p style="margin:0 0 6px 0;font-weight:700;color:#d9480f;">💡 一句话先说结论：</p>
+    <p style="margin:0;">跨年和元旦当天<strong>基本不下雨</strong>，放心出门；但 <strong style="color:#c92a2a;">1 月 2 日（周六）</strong> 和 <strong style="color:#c92a2a;">1 月 5 日（下周二·小寒）</strong> 这两天，几家预报都对上了，<strong>大概率要飘小雨</strong>！雨不大，但县城加上乡镇早晚会特别湿冷，保暖和防雨千万别大意。</p>
+  </section>
+
+  <section style="margin:24px 0 14px 0;display:flex;align-items:center;">
+    <span style="display:inline-block;background:#0f5132;color:#ffffff;font-size:14px;font-weight:700;padding:3px 9px;border-radius:4px;margin-right:8px;">01</span>
+    <span style="font-size:18px;font-weight:700;color:#0f5132;">来凤未来 7 天气温走势 &amp; 逐日预报</span>
+  </section>
+
+  <p style="margin:0 0 12px 0;">综合来凤本地气象站与多套预报来看，县城白天最高气温还在 <strong>11℃～16℃</strong> 左右，但<strong>早晚低温、尤其是乡镇和山里，体感会比预报低上几度</strong>，先看这张走势图一目了然👇</p>
+
+  <section style="margin:14px 0 18px 0;text-align:center;">
+    <img src="./weather_20261231.png" alt="来凤未来7天气温与降雨走势图" style="max-width:100%;height:auto;border-radius:8px;border:1px solid #e9ecef;display:block;margin:0 auto;" />
+    <p style="margin:6px 0 0 0;font-size:12.5px;color:#868e96;">▲ 来凤未来 7 天（12月31日—1月6日）高低温与降雨节点走势图（点击可查看大图）</p>
+  </section>
+
+  <table style="width:100%;border-collapse:collapse;margin:14px 0 12px 0;font-size:13.5px;border:1px solid #dee2e6;">
+    <thead>
+      <tr>
+        <th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">日期 / 节点</th>
+        <th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">天气</th>
+        <th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">县城气温</th>
+        <th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">一句话建议</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong>12/31 周四</strong><br/><span style="font-size:12px;color:#868e96;">冬月廿三·跨年</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">阴 / 轻霾</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">8℃～13℃</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">白天没雨，空气略闷，出门戴口罩</td>
+      </tr>
+      <tr style="background:#f8fbf9;">
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong>01/01 周五</strong><br/><span style="font-size:12px;color:#868e96;">冬月廿四·元旦</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">阴</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">8℃～12℃</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">走亲戚、吃喜酒基本不耽误</td>
+      </tr>
+      <tr style="background:#eef7ff;">
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#1864ab;">01/02 周六</strong><br/><span style="font-size:12px;color:#1864ab;">冬月廿五·假期</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#c92a2a;">小雨</strong></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">7℃～11℃<br/><span style="font-size:11.5px;color:#1864ab;">乡镇低至2~3℃</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#c92a2a;">假期最湿冷！出门必带伞</strong></td>
+      </tr>
+      <tr style="background:#f8fbf9;">
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong>01/03 周日</strong><br/><span style="font-size:12px;color:#868e96;">冬月廿六·返程</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#0f5132;">多云</strong></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">7℃～16℃</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#0f5132;">最舒服！适合返程、洗晒</strong></td>
+      </tr>
+      <tr>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong>01/04 周一</strong><br/><span style="font-size:12px;color:#868e96;">冬月廿七·上班</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">多云转阴</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">8℃～14℃</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">节后复工，早起多套一件</td>
+      </tr>
+      <tr style="background:#eef7ff;">
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#1864ab;">01/05 周二</strong><br/><span style="font-size:12px;color:#1864ab;">冬月廿八·小寒</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#c92a2a;">小雨</strong></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">9℃～14℃<br/><span style="font-size:11.5px;color:#1864ab;">早晚体感4~5℃</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong style="color:#c92a2a;">小寒遇小雨，湿冷上线</strong></td>
+      </tr>
+      <tr style="background:#f8fbf9;">
+        <td style="padding:8px 6px;border:1px solid #dee2e6;"><strong>01/06 周三</strong><br/><span style="font-size:12px;color:#868e96;">冬月廿九</span></td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">阴</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">8℃～13℃</td>
+        <td style="padding:8px 6px;border:1px solid #dee2e6;">持续阴冷，注意防寒</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin:0 0 20px 0;font-size:13px;color:#868e96;">* 注：表格气温参考来凤官方气象站，乡镇及高海拔片区早晚通常还要再低 3℃～5℃，老人小孩出门别只看最高温。</p>
+
+  <section style="margin:24px 0 14px 0;display:flex;align-items:center;">
+    <span style="display:inline-block;background:#0f5132;color:#ffffff;font-size:14px;font-weight:700;padding:3px 9px;border-radius:4px;margin-right:8px;">02</span>
+    <span style="font-size:18px;font-weight:700;color:#0f5132;">元旦这 3 天，来凤人最关心的 4 件事</span>
+  </section>
+
+  <p style="margin:14px 0 6px 0;font-size:16px;font-weight:700;color:#d9480f;">1. 跨年夜 &amp; 元旦当天：逛街吃席挺稳，晚上别穿少了</p>
+  <p style="margin:0 0 14px 0;">12 月 31 日下午城区各中小学放假接娃、加上跨年夜，凤翔大道和龙凤桥头估计都会比较热闹。这两天白天没什么雨，但太阳也躲着不怎么露面，晚上风一吹很凉。而且 <strong>1 月 1 日、2 日都是传统“好日子”</strong>，老家办喜酒、搬家乔迁的扎堆，去乡下吃流水席的，记得穿件防风厚外套，别冻感冒了。</p>
+
+  <p style="margin:14px 0 6px 0;font-size:16px;font-weight:700;color:#d9480f;">2. 1 月 2 日（周六）最要当心：赶场、出摊备好雨具</p>
+  <p style="margin:0 0 10px 0;">整个元旦假期，<strong>1 月 2 日是降水概率最高的一天</strong>，多半是那种不大不小、下得人发潮的冬雨：</p>
+  <ul style="margin:0 0 14px 0;padding-left:20px;">
+    <li style="margin:5px 0;">打算周六（农历冬月廿五）去<strong>革勒车</strong>等乡镇赶场的老乡，尽量<strong>赶早不赶晚</strong>，带好雨伞、穿防滑鞋；</li>
+    <li style="margin:5px 0;">流动摊主和夜市老板，这天<strong>雨棚和防雨布一定要带齐</strong>，备货往热汤粉面、烤红薯、热饮、厚袜子手套这些刚需上靠，冷饮和怕潮的货少带点。</li>
+  </ul>
+
+  <p style="margin:14px 0 6px 0;font-size:16px;font-weight:700;color:#d9480f;">3. 1 月 3 日（周日）：洗晒、带娃、返程抓住这天</p>
+  <p style="margin:0 0 14px 0;">雨水一停，周日白天有望转多云，午后最高气温能回升到 <strong>16℃</strong> 左右，算是未来一周里最舒服的一天了。要洗晒腊肉被褥、带娃去体育中心广场撒欢、或者开车返程的，优先排在周日白天。唯一要注意的是<strong>周日早晨辐射降温明显，清早可能只有几度，起大早出门别被中午的太阳骗了</strong>。</p>
+
+  <p style="margin:14px 0 6px 0;font-size:16px;font-weight:700;color:#d9480f;">4. 下周二（1 月 5 日）迎“小寒”：又一轮小雨接力</p>
+  <p style="margin:0 0 18px 0;">俗话说“小寒胜大寒”，下周二正好撞上小寒节气加小雨。家里有老人小孩、或者这几天准备杀年猪熏腊肉的，提前把柴火、防潮和取暖安排好。</p>
+
+  <section style="margin:24px 0 14px 0;display:flex;align-items:center;">
+    <span style="display:inline-block;background:#0f5132;color:#ffffff;font-size:14px;font-weight:700;padding:3px 9px;border-radius:4px;margin-right:8px;">03</span>
+    <span style="font-size:18px;font-weight:700;color:#0f5132;">顺手提醒一句</span>
+  </section>
+
+  <p style="margin:0 0 14px 0;">冬天阴雨天多，<strong>清晨走乡镇山路和过桥容易起薄雾</strong>，跑车师傅和回村走亲戚的司机朋友们，车速慢一点、雾灯早点开。</p>
+
+  <p style="margin:0 0 18px 0;">你元旦打算留在来凤城区，还是回乡镇赶场吃席？<br/><strong>评论区聊聊，也顺手把这篇文章转给家里人和身边的朋友，提醒他们周六出门带伞！</strong></p>
+
+  <section style="margin:20px 0 6px 0;padding:14px 16px;background:#f4faf6;border:1px solid #cce5d6;border-radius:8px;">
+    <p style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#0f5132;">📍 便民小贴士</p>
+    <p style="margin:0;font-size:14px;line-height:1.75;color:#495057;">
+      在公众号后台回复 <strong style="color:#c92a2a;">【赶场】</strong>，可随时查来凤及周边乡镇赶场时间；如果你在来凤开店或摆摊，有招工/转让信息想免费发出来，也可以直接在后台留言告诉我们～
+    </p>
+  </section>
+
+</section></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">已复制到剪贴板</div>
+
+  <script>
+    const PUBLIC_IMG_URL = "https://indigo-six.github.io/laifeng-radar/weather_20261231.png";
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    async function copyPlainText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('✅ 已复制文本，直接粘贴即可');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✅ 已复制文本');
+      }
+    }
+
+    async function copyWechatRichText() {
+      const node = document.getElementById('wechat-article-content');
+      // 将相对图片路径替换为公网 HTTPS 链接，确保微信编辑器粘贴时自动抓取折线图
+      const htmlStr = node.innerHTML.replace(/src="\.\/weather_20261231.png"/g, 'src="' + PUBLIC_IMG_URL + '"');
+      const plainStr = node.innerText;
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const blobHtml = new Blob([htmlStr], { type: 'text/html' });
+          const blobText = new Blob([plainStr], { type: 'text/plain' });
+          await navigator.clipboard.write([new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })]);
+          showToast('✅ 已复制整篇带图排版！直接去微信公众号后台 Ctrl+V 粘贴');
+          return;
+        }
+      } catch (e) {}
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      showToast('✅ 已复制整篇排版！直接去微信公众号后台 Ctrl+V 粘贴');
+    }
+  </script>
+</body>
+</html>
