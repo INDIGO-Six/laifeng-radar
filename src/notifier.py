@@ -50,7 +50,7 @@ def send_dingtalk(title: str, md_body: str) -> None:
         json={"msgtype": "markdown", "markdown": {"title": title, "text": md_body}},
         timeout=15,
     )
-    print(f"[notifier] 钉钉推送结果: {resp.status_code}")
+    print(f"[notifier] 钉钉推送结果: {resp.status_code} | {resp.text}")
 
 
 def send_feishu(title: str, md_body: str) -> None:
@@ -78,8 +78,8 @@ def send_wecom(md_body: str) -> None:
 
 
 def send_email(title: str, md_body: str, wechat_html: str, preview_url: str) -> None:
-    host = os.getenv("SMTP_HOST", "smtp.qq.com").strip()
-    port = int(os.getenv("SMTP_PORT", "465").strip() or "465")
+    host = (os.getenv("SMTP_HOST") or "").strip() or "smtp.qq.com"
+    port = int((os.getenv("SMTP_PORT") or "").strip() or "465")
     user = os.getenv("SMTP_USER", "").strip()
     pwd = os.getenv("SMTP_PASS", "").strip()
     to_addr = os.getenv("SMTP_TO", "").strip() or user
