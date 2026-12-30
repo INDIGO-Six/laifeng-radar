@@ -1,4 +1,4 @@
-"""微信内联 HTML 排版渲染器 + GitHub Pages 一键复制工作台生成器。"""
+"""微信内联 HTML 排版渲染器 + 带四层交叉核验体检卡的 GitHub Pages 工作台生成器。"""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from typing import Any
 import markdown
 from bs4 import BeautifulSoup
 
-# 微信公众号高可读性内联样式（暖烟火青橙配色，户外手机大字清晰）
 WECHAT_STYLES = {
     "wrapper": (
         "font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;"
@@ -58,7 +57,6 @@ FOOTER_CARD_HTML = """
 
 
 def render_wechat_html(md_text: str) -> str:
-    """将 Markdown 正文渲染为可直接粘贴到微信公众号后台的内联样式 HTML。"""
     raw_html = markdown.markdown(
         md_text,
         extensions=["tables", "nl2br", "sane_lists"],
@@ -71,7 +69,6 @@ def render_wechat_html(md_text: str) -> str:
         for tag in soup.find_all(tag_name):
             tag["style"] = style
 
-    # 给表格做斑马纹
     for tbody in soup.find_all("tbody"):
         for idx, tr in enumerate(tbody.find_all("tr")):
             if idx % 2 == 1:
@@ -80,14 +77,44 @@ def render_wechat_html(md_text: str) -> str:
     return f'<section style="{WECHAT_STYLES["wrapper"]}">{str(soup)}{FOOTER_CARD_HTML}</section>'
 
 
+def _render_fact_check_panel(fact_check: dict[str, Any] | None) -> str:
+    if not fact_check:
+        return ""
+    grade = fact_check.get("grade", "YELLOW")
+    badge = html.escape(fact_check.get("badge", "已完成基础核验"))
+    bg_map = {"GREEN": "#e6fcf5", "YELLOW": "#fff9db", "RED": "#fff5f5"}
+    bd_map = {"GREEN": "#63e6be", "YELLOW": "#ffd43b", "RED": "#ffa8a8"}
+    fg_map = {"GREEN": "#087f5b", "YELLOW": "#7c5c00", "RED": "#c92a2a"}
+
+    rows = []
+    icon_map = {"pass": "✅", "warn": "⚠️", "fail": "❌"}
+    for chk in fact_check.get("checks", []):
+        ic = icon_map.get(chk.get("status", "warn"), "•")
+        rows.append(
+            f'<li><strong>{ic} {html.escape(chk["name"])}</strong>：{html.escape(chk["detail"])}</li>'
+        )
+
+    return f"""
+    <div style="background:{bg_map.get(grade, '#fff9db')};border:1px solid {bd_map.get(grade, '#ffd43b')};
+                border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+      <div style="font-size:14px;font-weight:700;color:{fg_map.get(grade, '#7c5c00')};margin-bottom:8px;">
+        🛡️ {badge}
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#343a40;">
+        {''.join(rows)}
+      </ul>
+    </div>
+    """
+
+
 def build_workbench_page(
     publish_date: str,
     article: dict[str, Any],
     wechat_html: str,
     archive_list: list[dict[str, Any]],
+    fact_check: dict[str, Any] | None = None,
     is_archive_page: bool = False,
 ) -> str:
-    """生成手机/电脑自适应的一键复制工作台 HTML（部署于 GitHub Pages）。"""
     titles = article.get("titles", ["来凤市井雷达今日快报"])
     digest = article.get("digest", "")
     moments = article.get("moments_copy", "")
@@ -111,6 +138,7 @@ def build_workbench_page(
         archive_links.append(f'<li><a href="{href}"><strong>{d}</strong> · {t}</a></li>')
 
     back_home = '<a class="back-link" href="../index.html">← 返回最新一期</a>' if is_archive_page else ""
+    fact_panel_html = _render_fact_check_panel(fact_check)
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -125,8 +153,8 @@ def build_workbench_page(
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       color: #1f2d3d;
     }}
-    .container {{ max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }}
-    @media (min-width: 820px) {{ .container {{ grid-template-columns: 340px 1fr; align-items: start; }} }}
+    .container {{ max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }}
+    @media (min-width: 840px) {{ .container {{ grid-template-columns: 370px 1fr; align-items: start; }} }}
     .card {{
       background: #ffffff; border-radius: 12px; padding: 18px;
       box-shadow: 0 2px 12px rgba(15, 81, 50, 0.08);
@@ -184,6 +212,8 @@ def build_workbench_page(
         <h1>📡 来凤市井雷达</h1>
         <div class="meta">日期：{html.escape(publish_date)} · 引擎：{html.escape(mode)}</div>
       </div>
+
+      {fact_panel_html}
 
       <button class="btn-primary" onclick="copyWechatRichText()">🟢 一键复制公众号排版正文</button>
       <button class="btn-primary btn-orange" onclick="copyPlainText({json.dumps(moments, ensure_ascii=False)})">🟠 一键复制小助手朋友圈文案</button>
@@ -265,16 +295,17 @@ def build_workbench_page(
 
 
 def publish_static_site(
-    docs_dir: Path, publish_date: str, article: dict[str, Any]
+    docs_dir: Path,
+    publish_date: str,
+    article: dict[str, Any],
+    fact_check: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """渲染微信 HTML，写入 docs/index.html 与 docs/archive/YYYY-MM-DD.html。"""
     docs_dir.mkdir(parents=True, exist_ok=True)
     archive_dir = docs_dir / "archive"
     archive_dir.mkdir(parents=True, exist_ok=True)
 
     wechat_html = render_wechat_html(article["markdown_body"])
 
-    # 维护历史归档索引
     index_json_path = docs_dir / "archive.json"
     archive_list: list[dict[str, Any]] = []
     if index_json_path.exists():
@@ -291,6 +322,7 @@ def publish_static_site(
             "date": publish_date,
             "title": main_title,
             "digest": article.get("digest", ""),
+            "grade": (fact_check or {}).get("grade", ""),
         },
     )
     archive_list = archive_list[:60]
@@ -298,12 +330,11 @@ def publish_static_site(
         json.dumps(archive_list, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # 写入首页与当日归档页
     index_html = build_workbench_page(
-        publish_date, article, wechat_html, archive_list, is_archive_page=False
+        publish_date, article, wechat_html, archive_list, fact_check=fact_check, is_archive_page=False
     )
     archive_html = build_workbench_page(
-        publish_date, article, wechat_html, archive_list, is_archive_page=True
+        publish_date, article, wechat_html, archive_list, fact_check=fact_check, is_archive_page=True
     )
 
     (docs_dir / "index.html").write_text(index_html, encoding="utf-8")
@@ -313,6 +344,7 @@ def publish_static_site(
             {
                 "date": publish_date,
                 **article,
+                "fact_check": fact_check,
                 "wechat_html": wechat_html,
             },
             ensure_ascii=False,

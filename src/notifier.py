@@ -1,4 +1,4 @@
-"""多渠道每日成稿提醒模块（钉钉 / 飞书 / 企业微信 / QQ或163邮箱 SMTP，按环境变量自动启用）。"""
+"""多渠道每日成稿提醒模块（钉钉 / 飞书 / 企业微信 / QQ邮箱 SMTP，附带四层交叉核验状态）。"""
 
 from __future__ import annotations
 
@@ -15,16 +15,35 @@ from typing import Any
 import requests
 
 
-def _build_summary_markdown(publish_date: str, article: dict[str, Any], preview_url: str) -> str:
+def _build_summary_markdown(
+    publish_date: str,
+    article: dict[str, Any],
+    preview_url: str,
+    fact_check: dict[str, Any] | None = None,
+) -> str:
     titles = article.get("titles", [])
     titles_str = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(titles))
     moments = article.get("moments_copy", "")
     digest = article.get("digest", "")
 
-    url_line = f"\n👉 **打开工作台一键复制排版**：{preview_url}\n" if preview_url else "\n（请在 GitHub Pages 或仓库 docs/index.html 查看排版预览）\n"
+    check_block = ""
+    if fact_check:
+        badge = fact_check.get("badge", "")
+        short_lines = []
+        icon_map = {"pass": "✅", "warn": "⚠️", "fail": "❌"}
+        for chk in fact_check.get("checks", [])[:4]:
+            short_lines.append(f"- {icon_map.get(chk['status'], '•')} {chk['name']}：{chk['detail']}")
+        check_block = f"\n**🛡️ 交叉核验体检**：{badge}\n" + "\n".join(short_lines) + "\n"
+
+    url_line = (
+        f"\n👉 **打开工作台一键复制排版**：{preview_url}\n"
+        if preview_url
+        else "\n（请在 GitHub Pages 或仓库 docs/index.html 查看排版预览）\n"
+    )
     return (
         f"### 📡 来凤市井雷达 · {publish_date} 已出稿\n"
-        f"{url_line}\n"
+        f"{url_line}"
+        f"{check_block}\n"
         f"**备选标题：**\n{titles_str}\n\n"
         f"**文章摘要：**\n{digest}\n\n"
         f"**来凤小助手朋友圈文案：**\n> {moments}\n"
@@ -32,10 +51,10 @@ def _build_summary_markdown(publish_date: str, article: dict[str, Any], preview_
 
 
 def send_dingtalk(title: str, md_body: str) -> None:
-    webhook = os.getenv("DINGTALK_WEBHOOK", "").strip()
+    webhook = (os.getenv("DINGTALK_WEBHOOK") or "").strip()
     if not webhook:
         return
-    secret = os.getenv("DINGTALK_SECRET", "").strip()
+    secret = (os.getenv("DINGTALK_SECRET") or "").strip()
     url = webhook
     if secret:
         timestamp = str(round(time.time() * 1000))
@@ -54,7 +73,7 @@ def send_dingtalk(title: str, md_body: str) -> None:
 
 
 def send_feishu(title: str, md_body: str) -> None:
-    webhook = os.getenv("FEISHU_WEBHOOK", "").strip()
+    webhook = (os.getenv("FEISHU_WEBHOOK") or "").strip()
     if not webhook:
         return
     resp = requests.post(
@@ -66,7 +85,7 @@ def send_feishu(title: str, md_body: str) -> None:
 
 
 def send_wecom(md_body: str) -> None:
-    webhook = os.getenv("WECOM_WEBHOOK", "").strip()
+    webhook = (os.getenv("WECOM_WEBHOOK") or "").strip()
     if not webhook:
         return
     resp = requests.post(
@@ -80,9 +99,9 @@ def send_wecom(md_body: str) -> None:
 def send_email(title: str, md_body: str, wechat_html: str, preview_url: str) -> None:
     host = (os.getenv("SMTP_HOST") or "").strip() or "smtp.qq.com"
     port = int((os.getenv("SMTP_PORT") or "").strip() or "465")
-    user = os.getenv("SMTP_USER", "").strip()
-    pwd = os.getenv("SMTP_PASS", "").strip()
-    to_addr = os.getenv("SMTP_TO", "").strip() or user
+    user = (os.getenv("SMTP_USER") or "").strip()
+    pwd = (os.getenv("SMTP_PASS") or "").strip()
+    to_addr = (os.getenv("SMTP_TO") or "").strip() or user
     if not (user and pwd and to_addr):
         return
 
@@ -106,16 +125,21 @@ def send_email(title: str, md_body: str, wechat_html: str, preview_url: str) -> 
     print(f"[notifier] 邮件已发送至 {to_addr}")
 
 
-def notify_all(publish_date: str, article: dict[str, Any], wechat_html: str) -> None:
-    preview_url = os.getenv("PAGES_BASE_URL", "").strip().rstrip("/")
+def notify_all(
+    publish_date: str,
+    article: dict[str, Any],
+    wechat_html: str,
+    fact_check: dict[str, Any] | None = None,
+) -> None:
+    preview_url = (os.getenv("PAGES_BASE_URL") or "").strip().rstrip("/")
     if not preview_url:
-        repo = os.getenv("GITHUB_REPOSITORY", "").strip()
+        repo = (os.getenv("GITHUB_REPOSITORY") or "").strip()
         if "/" in repo:
             owner, repo_name = repo.split("/", 1)
             preview_url = f"https://{owner}.github.io/{repo_name}/"
 
     title = f"来凤市井雷达 {publish_date} 已出稿：{article.get('titles', ['今日快报'])[0]}"
-    md_body = _build_summary_markdown(publish_date, article, preview_url)
+    md_body = _build_summary_markdown(publish_date, article, preview_url, fact_check=fact_check)
 
     for fn in (
         lambda: send_dingtalk(title, md_body),
