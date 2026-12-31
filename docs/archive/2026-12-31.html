@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-31 · 来凤市井雷达工作台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px; background: #f2f5f3;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1f2d3d;
+    }
+    .container { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 840px) { .container { grid-template-columns: 370px 1fr; align-items: start; } }
+    .card {
+      background: #ffffff; border-radius: 12px; padding: 18px;
+      box-shadow: 0 2px 12px rgba(15, 81, 50, 0.08);
+    }
+    .header { margin-bottom: 14px; }
+    .header h1 { margin: 0 0 6px 0; font-size: 20px; color: #0f5132; }
+    .meta { font-size: 13px; color: #6c757d; }
+    .back-link { display: inline-block; margin-bottom: 10px; color: #0f5132; text-decoration: none; font-size: 14px; }
+    .btn-primary {
+      width: 100%; border: none; border-radius: 8px; padding: 13px 16px;
+      font-size: 16px; font-weight: 700; color: #fff; background: #198754;
+      cursor: pointer; margin-bottom: 10px; transition: opacity .15s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-orange { background: #e8590c; }
+    .btn-gray { background: #495057; font-size: 14px; padding: 10px 14px; }
+    .section-label { font-size: 13px; font-weight: 700; color: #495057; margin: 14px 0 8px 0; }
+    .title-chip {
+      width: 100%; text-align: left; background: #f8fbf9; border: 1px solid #cfe3d8;
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 14px;
+      color: #1f2d3d; cursor: pointer; line-height: 1.5;
+    }
+    .title-chip:hover { background: #e8f5ee; }
+    .badge {
+      display: inline-block; background: #0f5132; color: #fff; font-size: 11px;
+      padding: 1px 6px; border-radius: 4px; margin-right: 6px;
+    }
+    .box {
+      background: #fff9db; border: 1px solid #ffe066; border-radius: 8px;
+      padding: 10px 12px; font-size: 14px; line-height: 1.65; color: #493800;
+      margin-bottom: 10px; white-space: pre-wrap;
+    }
+    .phone-frame {
+      max-width: 480px; margin: 0 auto; background: #fff; border: 1px solid #e9ecef;
+      border-radius: 14px; padding: 18px 16px;
+    }
+    .phone-title { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0 0 8px 0; color: #111; }
+    .phone-sub { font-size: 13px; color: #868e96; margin-bottom: 16px; }
+    .archive-list { padding-left: 18px; margin: 0; font-size: 13.5px; line-height: 1.9; }
+    .archive-list a { color: #0f5132; text-decoration: none; }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 81, 50, 0.95); color: #fff; padding: 10px 20px;
+      border-radius: 99px; font-size: 14px; opacity: 0; pointer-events: none;
+      transition: opacity .25s; z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="card">
+      <a class="back-link" href="../index.html">← 返回最新一期</a>
+      <div class="header">
+        <h1>📡 来凤市井雷达</h1>
+        <div class="meta">日期：2026-12-31 · 引擎：llm:deepseek-chat</div>
+      </div>
+
+      
+    <div style="background:#fff9db;border:1px solid #ffd43b;
+                border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+      <div style="font-size:14px;font-weight:700;color:#7c5c00;margin-bottom:8px;">
+        🛡️ 🟡 黄灯：校验基本通过，存在气象分歧或轻度提示，建议花 10 秒看一眼再发
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#343a40;">
+        <li><strong>⚠️ 气象多源交叉验证</strong>：已连通 3 源（中国天气(来凤站) / 欧洲ECMWF / 美国NOAA-GFS）；其中 2026-12-31, 2027-01-01, 2027-01-03 存在预报分歧</li><li><strong>✅ 气象分歧诚实披露</strong>：正文已按核验结果提醒气象分歧或稳妥防雨建议</li><li><strong>✅ 政务公告时效与正文核验</strong>：已核查 0 个来凤子栏目，保留近效期公告 0 条（含正文摘要 0 条），自动拦截过期旧帖 0 条</li><li><strong>✅ 市井暗数据时效门禁</strong>：有效暗数据 0 条（实拍/核实 0 条），已淘汰超期旧情报 0 条</li><li><strong>✅ 防编造手机号核查</strong>：未发现模型擅自编造的手机号</li><li><strong>✅ 农历日期准确性核查</strong>：命中准确农历（今 冬月廿三 / 明 冬月廿四）</li><li><strong>✅ 去 AI 味口语扫描</strong>：零官话套话，符合接地气市井口吻</li>
+      </ul>
+    </div>
+    
+
+      <button class="btn-primary" onclick="copyWechatRichText()">🟢 一键复制公众号排版正文</button>
+      <button class="btn-primary btn-orange" onclick="copyPlainText("今天冬月廿三，大河漫水赶场，城区学校下午4到6点放学爆单。明天元旦百福司旧司三胡赶场，黄历宜嫁娶搬家。天气多源有分歧，雨布一定带上，热食好卖。👇")">🟠 一键复制小助手朋友圈文案</button>
+      <button class="btn-primary btn-gray" onclick="copyPlainText("今天冬月廿三，大河漫水赶场，城区中小学放学高峰16-18点。明天元旦百福司旧司三胡赶场，黄历宜嫁娶搬家。天气多源有分歧，带好雨布，热食好卖。")">📋 复制文章摘要</button>
+
+      <div class="section-label">🔵 备选标题（点哪条复制哪条）</div>
+      <button class="title-chip" onclick="copyPlainText("元旦前最后一天，来凤人赶场、接娃、备货全攻略", this)"><span class="badge">备选 1</span> 元旦前最后一天，来凤人赶场、接娃、备货全攻略</button><button class="title-chip" onclick="copyPlainText("来凤12.31情报：大河漫水赶场+校门口爆单+元旦天气", this)"><span class="badge">备选 2</span> 来凤12.31情报：大河漫水赶场+校门口爆单+元旦天气</button><button class="title-chip" onclick="copyPlainText("老乡注意！明天元旦，今天这些事得抓紧办", this)"><span class="badge">备选 3</span> 老乡注意！明天元旦，今天这些事得抓紧办</button>
+
+      <div class="section-label">💬 个人号「来凤小助手」朋友圈转发语</div>
+      <div class="box">今天冬月廿三，大河漫水赶场，城区学校下午4到6点放学爆单。明天元旦百福司旧司三胡赶场，黄历宜嫁娶搬家。天气多源有分歧，雨布一定带上，热食好卖。👇</div>
+
+      <div class="section-label">🎨 封面图画面灵感（2.35:1）</div>
+      <div class="box" style="background:#f1f3f5;border-color:#dee2e6;color:#495057;">湖北恩施来凤县冬季乡镇赶场场景，清晨薄雾，老街集市上摆满山货、凤头姜、热腾腾的烤红薯和汤粉摊，摊主穿着厚棉袄招呼客人，远处有学校门口接孩子的家长人群，画面温暖有烟火气，2.35:1宽幅构图，写实摄影风格，自然光，色调偏暖</div>
+
+      <div class="section-label">📚 近期归档</div>
+      <ul class="archive-list"><li><a href="../archive/2026-12-31.html"><strong>2026-12-31</strong> · 元旦前最后一天，来凤人赶场、接娃、备货全攻略</a></li><li><a href="../archive/2026-12-30.html"><strong>2026-12-30</strong> · 来凤赶场：今明两天去哪？元旦天气有分歧</a></li></ul>
+    </aside>
+
+    <main class="card">
+      <div class="phone-frame">
+        <h2 class="phone-title">元旦前最后一天，来凤人赶场、接娃、备货全攻略</h2>
+        <div class="phone-sub">来凤市井雷达 · 2026-12-31</div>
+        <div id="wechat-article-content"><section style="font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.85;color:#2c3e50;letter-spacing:0.4px;padding:4px 2px;"><h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">今天冬月廿三，明天就是元旦了！</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">老乡们，今天是2026年12月31日，周四，农历冬月廿三。明天就是2027年1月1日，周五，农历冬月廿四，元旦假期头一天。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">咱们来凤跟龙山隔河相望，赶场、零工、消费都是互通的。今天最后一天，该赶场的赶场，该接娃的接娃，该备货的备货，别耽误。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">今天赶场：大河、漫水</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天农历廿三，逢三六九的场。<strong style="color:#c92a2a;font-weight:700;">大河镇中心集市</strong>和<strong style="color:#c92a2a;font-weight:700;">漫水集镇</strong>开市。大河那边山货、农副产品交易活跃，漫水是集镇场。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">提醒一句：赶场尾数最好跟当地熟人再核一下，以实际为准。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">校门口下午爆单，别错过</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天城区中小学元旦放假前夕，<strong style="color:#c92a2a;font-weight:700;">下午16:00到18:00</strong>放学接送高峰，家长扎堆。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">适合摆啥？热饮、烤肠、文具小礼、冬季手套袜子。天冷，家长等娃的时候来杯热的，顺手买双袜子，好卖。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">明天元旦：三个乡镇赶场，黄历好日子</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">明天冬月廿四，逢四七的场。<strong style="color:#c92a2a;font-weight:700;">百福司镇</strong>（集镇主街、高洞片区）、<strong style="color:#c92a2a;font-weight:700;">旧司镇</strong>（旧司老街）、<strong style="color:#c92a2a;font-weight:700;">三胡乡</strong>（集镇、石桥片区）都开市。百福司是鄂湘边境重镇，旧司是传统商贸古镇，三胡是凤头姜和山货主产区。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">另外明天黄历宜<strong style="color:#c92a2a;font-weight:700;">嫁娶、移徙、入宅</strong>。县城和乡镇容易扎堆办喜事、搬家。鲜花、气球、代驾、酒席零工、烟酒副食需求会往上走。有这些货源的，今晚可以备一点。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">元旦假期首日，广场和步行街休闲人流集中，亲子消费和返乡探亲的人多。体育中心广场、酉水河畔夜市适合出摊。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">天气：多源有分歧，雨布别忘带</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">天气这块，中国天气网来凤站、欧洲ECMWF、美国NOAA-GFS三个源交叉核验过了。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">今天（12.31）</strong>：三个源对气温分歧大。中国天气报7~14℃，欧洲报4~11.6℃，美国报6.3~9.7℃。天气上中国天气报霾，欧美报阴。没明显降雨，全天可以正常出摊。早晚偏冷，热汤粉面、烤红薯、热饮、手套袜子更好卖。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">明天（1.1）</strong>：降水判断有分歧。中国天气报阴，欧洲和美国都报毛毛雨。稳妥起见，<strong style="color:#c92a2a;font-weight:700;">防雨布一定带上</strong>，抓上午雨歇的窗口出摊。气温2.4~9℃，偏冷。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">后天（1.2）</strong>：三个源高度一致，报小雨。雨棚、防雨布必须带，备货转向热食、雨具、厚袜子，冷饮减量。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">大后天（1.3）</strong>：又有分歧。中国天气报晴，欧洲报毛毛雨，美国报阴。还是那句话，雨布带着，别赌。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">街头采风待补充</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天没有采集到实拍的招工、零工、顺风车和菜价信息。<strong style="color:#c92a2a;font-weight:700;">今日街头采风待补充</strong>。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">老乡们要是看到门口贴的招工纸条、早市的菜价，拍个照发给【来凤小助手】，免费帮你上榜。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">接下来几天赶场日历</h2>
+<table style="width:100%;border-collapse:collapse;margin:14px 0 18px 0;font-size:14px;border:1px solid #dee2e6;">
+<thead>
+<tr>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">日期</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">农历</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">赶场乡镇</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">12.31 周四</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿三</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">大河镇、漫水乡</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">城区学校16-18点放学高峰</td>
+</tr>
+<tr style="background:#f8fbf9;">
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1.1 周五</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿四</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">百福司镇、旧司镇、三胡乡</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">黄历宜嫁娶搬家，广场人流多</td>
+</tr>
+<tr>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1.2 周六</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿五</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">革勒车镇、绿水镇</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">革勒车逢二五八，上午8-12点高峰</td>
+</tr>
+<tr style="background:#f8fbf9;">
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1.3 周日</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿六</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">大河镇、漫水乡</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">假期最后一天</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">赶场尾数请以当地实际为准，有出入跟小助手说一声。</p>
+<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">最后啰嗦两句</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天最后一天，该办的事抓紧。明天元旦，喜事多、人多，做生意的老乡备好货、带好雨布。天气有分歧，咱不装神弄鬼，稳妥第一。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">有啥街头新鲜事，随时找【来凤小助手】。</p>
+<section style="margin:24px 0 8px 0;padding:14px 16px;background:#f8f9fa;border:1px solid #d3e5db;border-radius:8px;">
+  <p style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#0f5132;">📍 来凤市井雷达 · 免费便民共创</p>
+  <p style="margin:0;font-size:14px;line-height:1.75;color:#495057;">
+    觉得有用请点个<strong>「赞」</strong>和<strong>「在看」</strong>，转发给身边的摊主或家人！<br/>
+    有招工转让、早市便宜菜、或想免费体验<strong>拍照生成朋友圈文案 / 大白话看体检单</strong>，欢迎在公众号后台留言或添加【来凤小助手】微信。
+  </p>
+</section>
+</section></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">已复制到剪贴板</div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    async function copyPlainText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('✅ 已复制文本，直接去微信粘贴即可');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✅ 已复制文本');
+      }
+    }
+
+    async function copyWechatRichText() {
+      const node = document.getElementById('wechat-article-content');
+      const htmlStr = node.innerHTML;
+      const plainStr = node.innerText;
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const blobHtml = new Blob([htmlStr], { type: 'text/html' });
+          const blobText = new Blob([plainStr], { type: 'text/plain' });
+          await navigator.clipboard.write([new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })]);
+          showToast('✅ 已复制带排版正文！请直接粘贴到微信公众号编辑器');
+          return;
+        }
+      } catch (e) {}
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+      showToast('✅ 已复制带排版正文！请直接粘贴到微信公众号编辑器');
+    }
+  </script>
+</body>
+</html>
