@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027-01-01 · 来凤市井雷达工作台</title>
+  <title>2027-01-02 · 来凤市井雷达工作台</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -68,7 +68,7 @@
       
       <div class="header">
         <h1>📡 来凤市井雷达</h1>
-        <div class="meta">日期：2027-01-01 · 引擎：llm:deepseek-chat</div>
+        <div class="meta">日期：2027-01-02 · 引擎：llm:deepseek-chat</div>
       </div>
 
       
@@ -78,63 +78,95 @@
         🛡️ 🟡 黄灯：校验基本通过，存在气象分歧或轻度提示，建议花 10 秒看一眼再发
       </div>
       <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#343a40;">
-        <li><strong>⚠️ 气象多源交叉验证</strong>：已连通 3 源（中国天气(来凤站) / 欧洲ECMWF / 美国NOAA-GFS）；其中 2027-01-01, 2027-01-02, 2027-01-03, 2027-01-04 存在预报分歧</li><li><strong>✅ 气象分歧诚实披露</strong>：正文已按核验结果提醒气象分歧或稳妥防雨建议</li><li><strong>✅ 政务公告时效与正文核验</strong>：已核查 0 个来凤子栏目，保留近效期公告 0 条（含正文摘要 0 条），自动拦截过期旧帖 0 条</li><li><strong>✅ 市井暗数据时效门禁</strong>：有效暗数据 0 条（实拍/核实 0 条），已淘汰超期旧情报 0 条</li><li><strong>✅ 防编造手机号核查</strong>：未发现模型擅自编造的手机号</li><li><strong>✅ 农历日期准确性核查</strong>：命中准确农历（今 冬月廿四 / 明 冬月廿五）</li><li><strong>✅ 去 AI 味口语扫描</strong>：零官话套话，符合接地气市井口吻</li>
+        <li><strong>⚠️ 气象多源交叉验证</strong>：已连通 3 源（中国天气(来凤站) / 欧洲ECMWF / 美国NOAA-GFS）；其中 2027-01-02, 2027-01-04, 2027-01-05 存在预报分歧</li><li><strong>✅ 气象分歧诚实披露</strong>：正文已按核验结果提醒气象分歧或稳妥防雨建议</li><li><strong>✅ 政务公告时效与正文核验</strong>：已核查 0 个来凤子栏目，保留近效期公告 0 条（含正文摘要 0 条），自动拦截过期旧帖 0 条</li><li><strong>✅ 市井暗数据时效门禁</strong>：有效暗数据 0 条（实拍/核实 0 条），已淘汰超期旧情报 0 条</li><li><strong>✅ 防编造手机号核查</strong>：未发现模型擅自编造的手机号</li><li><strong>✅ 农历日期准确性核查</strong>：命中准确农历（今 冬月廿五 / 明 冬月廿六）</li><li><strong>✅ 去 AI 味口语扫描</strong>：零官话套话，符合接地气市井口吻</li>
       </ul>
     </div>
     
 
       <button class="btn-primary" onclick="copyWechatRichText()">🟢 一键复制公众号排版正文</button>
-      <button class="btn-primary btn-orange" onclick="copyPlainText("老乡们，今天元旦百福司旧司三胡赶场，明天革勒车绿水赶场。天气三源打架可能毛毛雨，出摊带防雨布，热食好卖。黄历宜嫁娶搬家，喜宴零工多。👇")">🟠 一键复制小助手朋友圈文案</button>
-      <button class="btn-primary btn-gray" onclick="copyPlainText("今天2027年1月1日冬月廿四，百福司、旧司、三胡赶场，黄历宜嫁娶搬家，喜宴零工需求多。天气三源有分歧，可能毛毛雨，出摊带防雨布，热食好卖。明天革勒车绿水赶场，也备雨具。")">📋 复制文章摘要</button>
+      <button class="btn-primary btn-orange" onclick="copyPlainText("来凤老乡看过来！今儿周六赶革勒车、绿水，明儿大河、漫水。天气三家预报有分歧，出摊记得带防雨布，早晚冷，热汤热饮好卖。菜价招工有实拍发我，免费上榜👇")">🟠 一键复制小助手朋友圈文案</button>
+      <button class="btn-primary btn-gray" onclick="copyPlainText("2027年1月2日冬月廿五，周六赶革勒车镇、绿水镇；明天冬月廿六大河镇、漫水乡。天气多源有分歧，出摊带防雨布，早晚冷，热食好卖。今日菜价招工待补充，欢迎爆料。")">📋 复制文章摘要</button>
 
       <div class="section-label">🔵 备选标题（点哪条复制哪条）</div>
-      <button class="title-chip" onclick="copyPlainText("元旦首日赶场三镇，阴雨分歧带伞出摊", this)"><span class="badge">备选 1</span> 元旦首日赶场三镇，阴雨分歧带伞出摊</button><button class="title-chip" onclick="copyPlainText("来凤人看：1月1日赶场+天气+黄历", this)"><span class="badge">备选 2</span> 来凤人看：1月1日赶场+天气+黄历</button><button class="title-chip" onclick="copyPlainText("老乡注意！今天百福司旧司三胡赶场，雨具备好", this)"><span class="badge">备选 3</span> 老乡注意！今天百福司旧司三胡赶场，雨具备好</button>
+      <button class="title-chip" onclick="copyPlainText("周六赶革勒车绿水，明儿大河漫水，出摊先看天", this)"><span class="badge">备选 1</span> 周六赶革勒车绿水，明儿大河漫水，出摊先看天</button><button class="title-chip" onclick="copyPlainText("来凤人周六赶场指南：革勒车绿水+天气避坑", this)"><span class="badge">备选 2</span> 来凤人周六赶场指南：革勒车绿水+天气避坑</button><button class="title-chip" onclick="copyPlainText("今儿冬月廿五，赶场摆摊的来凤老乡看这一条", this)"><span class="badge">备选 3</span> 今儿冬月廿五，赶场摆摊的来凤老乡看这一条</button>
 
       <div class="section-label">💬 个人号「来凤小助手」朋友圈转发语</div>
-      <div class="box">老乡们，今天元旦百福司旧司三胡赶场，明天革勒车绿水赶场。天气三源打架可能毛毛雨，出摊带防雨布，热食好卖。黄历宜嫁娶搬家，喜宴零工多。👇</div>
+      <div class="box">来凤老乡看过来！今儿周六赶革勒车、绿水，明儿大河、漫水。天气三家预报有分歧，出摊记得带防雨布，早晚冷，热汤热饮好卖。菜价招工有实拍发我，免费上榜👇</div>
 
       <div class="section-label">🎨 封面图画面灵感（2.35:1）</div>
-      <div class="box" style="background:#f1f3f5;border-color:#dee2e6;color:#495057;">来凤县冬日清晨，薄雾笼罩的乡镇集市，摊位摆着热腾腾的汤粉和烤红薯，摊主穿着厚棉衣，背景有赶场老乡和红灯笼，远处山峦隐约，画面温暖有烟火气，2.35:1宽幅。</div>
+      <div class="box" style="background:#f1f3f5;border-color:#dee2e6;color:#495057;">湖北来凤县乡镇赶场早市，冬日清晨薄雾，老街青石板路，摊主支起热气腾腾的粉面摊和烤红薯炉，竹筐里摆着山货干货，远处有来凤与龙山交界的河流和桥，暖色调烟火气，写实摄影风格，2.35:1 宽幅构图，画面干净无文字。</div>
 
       <div class="section-label">📚 近期归档</div>
-      <ul class="archive-list"><li><a href="archive/2027-01-01.html"><strong>2027-01-01</strong> · 元旦首日赶场三镇，阴雨分歧带伞出摊</a></li><li><a href="archive/2026-12-31.html"><strong>2026-12-31</strong> · 元旦前最后一天，来凤人赶场、接娃、备货全攻略</a></li><li><a href="archive/2026-12-30.html"><strong>2026-12-30</strong> · 来凤赶场：今明两天去哪？元旦天气有分歧</a></li></ul>
+      <ul class="archive-list"><li><a href="archive/2027-01-02.html"><strong>2027-01-02</strong> · 周六赶革勒车绿水，明儿大河漫水，出摊先看天</a></li><li><a href="archive/2027-01-01.html"><strong>2027-01-01</strong> · 元旦首日赶场三镇，阴雨分歧带伞出摊</a></li><li><a href="archive/2026-12-31.html"><strong>2026-12-31</strong> · 元旦前最后一天，来凤人赶场、接娃、备货全攻略</a></li><li><a href="archive/2026-12-30.html"><strong>2026-12-30</strong> · 来凤赶场：今明两天去哪？元旦天气有分歧</a></li></ul>
     </aside>
 
     <main class="card">
       <div class="phone-frame">
-        <h2 class="phone-title">元旦首日赶场三镇，阴雨分歧带伞出摊</h2>
-        <div class="phone-sub">来凤市井雷达 · 2027-01-01</div>
-        <div id="wechat-article-content"><section style="font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.85;color:#2c3e50;letter-spacing:0.4px;padding:4px 2px;"><h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">开篇唠两句</h2>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">老乡们，今天2027年1月1日，周五，农历冬月廿四。元旦假期头一天，街上人多，喜宴搬家的也多。明天1月2日，周六，农历冬月廿五。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">咱们【来凤市井雷达】天天在凤翔大道、中心菜市场转，给你捞点实在的：哪天赶场、天气咋样、出摊卖啥好。</p>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">今天赶场去哪</h2>
+        <h2 class="phone-title">周六赶革勒车绿水，明儿大河漫水，出摊先看天</h2>
+        <div class="phone-sub">来凤市井雷达 · 2027-01-02</div>
+        <div id="wechat-article-content"><section style="font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.85;color:#2c3e50;letter-spacing:0.4px;padding:4px 2px;"><h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">今儿冬月廿五，周六赶场摆摊的来凤老乡看这一条</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">老乡们好！今天是 <strong style="color:#c92a2a;font-weight:700;">2027年1月2日，周六，农历冬月廿五</strong>。明儿是 <strong style="color:#c92a2a;font-weight:700;">1月3日，周日，农历冬月廿六</strong>。周末两天，赶场的、摆摊的、走人户的都多，我把今明两天的赶场安排、天气和出摊建议给你捋清楚，一分钟扫完重点。</p>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">今儿周六：革勒车、绿水赶场，县城早市照常</h3>
 <ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">百福司镇</strong>：集镇主街、高洞片区，腊月前山货俏，带点干货去。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">旧司镇</strong>：旧司老街，老商贸地，零工找活的多。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">三胡乡</strong>：三胡集镇、石桥片区，凤头姜出名，姜农多，带点姜种、农具好卖。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">革勒车镇</strong>：老街集镇赶场，上午 <strong style="color:#c92a2a;font-weight:700;">08:00-12:00</strong> 是高峰，卖山货、日杂、热食的可以早点去占位置。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">绿水镇</strong>：老集镇赶场，近郊乡镇，人流来得快散得也快，备货别太压手。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">翔凤镇县城</strong>：正兴农贸市场、中心农贸市场天天开市，早市 <strong style="color:#c92a2a;font-weight:700;">06:00-10:30</strong> 最旺，夜市 <strong style="color:#c92a2a;font-weight:700;">18:30-22:30</strong>。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">龙山县城</strong>：跟来凤隔河相望，周末跨省客流明显，跑龙凤桥头、岳麓大道商圈的摊主可以两边联动。</li>
 </ul>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">县城翔凤镇天天有市，早市6点到10点半最旺，夜市6点半到10点半。</p>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">明天赶场预告</h2>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">另外，今天黄历宜 <strong style="color:#c92a2a;font-weight:700;">嫁娶、订盟、移徙、入宅</strong>，县城和乡镇容易扎堆办喜宴、搬家。卖鲜花、气球、烟酒副食的，还有跑代驾、接酒席零工的老乡，今天需求会往上走，可以提前备点货、留个电话。</p>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">明儿周日：大河、漫水赶场，山货交易活跃</h3>
 <ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">革勒车镇</strong>：老街集镇，农历逢二、五、八赶场，明天冬月廿五正好赶，上午8点到12点高峰。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">绿水镇</strong>：绿水老集镇，近郊，人也不少。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">大河镇</strong>：中心集市赶场，山货和农副产品交易活跃，收山货、卖干货的别错过。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;"><strong style="color:#c92a2a;font-weight:700;">漫水乡</strong>：集镇赶场，按当地实际尾数核对一下再去。</li>
+<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">县城早市夜市照常，周日晚上夜市人流一般比周六稳。</li>
 </ul>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">天气咋样（多源有分歧，实话实说）</h2>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天县城阴，2到9度。但三源预报打架：中国天气网说来凤站阴，欧洲ECMWF说毛毛雨，美国NOAA-GFS说阴。百福司、旧司、三胡欧洲报毛毛雨，美国报阴。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">稳妥建议</strong>：别赌，防雨布、雨伞带上，抓上午雨歇窗口出摊。早晚冷，热汤粉面、烤红薯、热饮、手套袜子好卖。</p>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">明天县城多云，2到10度，但欧洲报毛毛雨，美国报阴。革勒车欧洲报小雪，美国报毛毛雨；绿水欧洲报毛毛雨，美国报阴。<strong style="color:#c92a2a;font-weight:700;">明天也带雨具，革勒车可能飘雪，多备热食。</strong></p>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">黄历与喜宴零工</h2>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天宜嫁娶、移徙、入宅，明天宜嫁娶、订盟、移徙、入宅。县城乡镇喜宴搬家扎堆，鲜花、气球、代驾、酒席零工、烟酒副食需求上升。有车的跑代驾，有闲的接酒席帮工，卖花的备货。</p>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">街头采风待补充</h2>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天早市菜价、招工纸条还没老乡发来，【来凤小助手】等着你拍门口招工、发菜价，免费上榜。</p>
-<h2 style="font-size:18px;font-weight:700;color:#0f5132;background:#eef8f2;border-left:4px solid #198754;padding:8px 12px;margin:24px 0 14px 0;border-radius:0 6px 6px 0;line-height:1.45;">摆摊小提醒</h2>
-<ul style="margin:0 0 16px 0;padding-left:20px;color:#2c3e50;">
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">天冷，热食热饮多备，冷饮少进。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">雨具、厚袜子、手套摆显眼处。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">喜宴多，气球、红包、喜字贴顺带卖。</li>
-<li style="margin:6px 0;font-size:15.5px;line-height:1.8;">跨河去龙山摆摊的，龙凤桥头晚上人多，注意保暖。</li>
-</ul>
-<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天就唠到这，出摊注意防雨防滑，平安赚钱！</p>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">天气：今儿有分歧，明儿三源一致，出摊这么办</h3>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">先说实话，天气是拿 <strong style="color:#c92a2a;font-weight:700;">中国天气网来凤站、欧洲ECMWF、美国NOAA-GFS</strong> 三家交叉核过的，不是拍脑壳。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">今天（1月2日）县城多云，2~11℃</strong>。但三家预报对下不下雨有分歧：中国天气报多云，欧洲模型报毛毛雨，美国模型报阴。革勒车、大河那边欧洲模型还报了小雪，美国模型报阴。所以今天别赌，<strong style="color:#c92a2a;font-weight:700;">防雨布一定带上</strong>，抓住上午雨歇的窗口出摊，下午看天色不对就收。早晚偏冷，热汤粉面、烤红薯、热饮、手套袜子这些更好卖。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;"><strong style="color:#c92a2a;font-weight:700;">明天（1月3日）县城多云，1~13℃</strong>，三家预报高度一致，<strong style="color:#c92a2a;font-weight:700;">无明显降雨</strong>，适合全天正常出摊和早夜市经营。但早晚还是冷，热食热饮继续主推。绿水、大河明天也是多源一致无雨，可以放心跑。漫水乡两家模型对下不下毛毛雨还有分歧，去漫水的老乡还是带块防雨布稳妥。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">再往后看两天：<strong style="color:#c92a2a;font-weight:700;">1月4日周一</strong>，县城阴，5~12℃，但美国模型报毛毛雨，有分歧；革勒车、绿水、大河多源一致报毛毛雨，要带雨棚。<strong style="color:#c92a2a;font-weight:700;">1月5日周二</strong>是 <strong style="color:#c92a2a;font-weight:700;">小寒</strong>，县城小雨，4~10℃，三家对雨量有分歧，防雨防冷都别松。</p>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">赶场排期表</h3>
+<table style="width:100%;border-collapse:collapse;margin:14px 0 18px 0;font-size:14px;border:1px solid #dee2e6;">
+<thead>
+<tr>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">日期</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">农历</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">赶场乡镇</th>
+<th style="background:#0f5132;color:#ffffff;font-weight:700;padding:8px 6px;text-align:left;border:1px solid #0f5132;">天气提醒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1月2日 周六</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿五</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">革勒车镇、绿水镇</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">多源有分歧，带防雨布</td>
+</tr>
+<tr style="background:#f8fbf9;">
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1月3日 周日</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿六</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">大河镇、漫水乡</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">县城多源一致无雨，漫水带防雨布</td>
+</tr>
+<tr>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1月4日 周一</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿七</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">百福司镇、旧司镇、三胡乡</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">多源报毛毛雨，带雨棚</td>
+</tr>
+<tr style="background:#f8fbf9;">
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">1月5日 周二</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">冬月廿八</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">革勒车镇、绿水镇</td>
+<td style="padding:8px 6px;border:1px solid #dee2e6;color:#2c3e50;vertical-align:top;">小寒，小雨有分歧，防雨防冷</td>
+</tr>
+</tbody>
+</table>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">今日街头采风待补充</h3>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">今天早市的菜价、门口招工纸条，后台还没收到老乡的实拍爆料，这一块先空着，不瞎编。你早上在中心菜市场、革勒车老街看到啥菜价，或者哪家店门口贴了招工，拍张照发给 <strong style="color:#c92a2a;font-weight:700;">【来凤小助手】</strong>，我免费帮你上榜，让更多老乡少跑腿、少吃亏。</p>
+<h3 style="font-size:16px;font-weight:700;color:#d9531e;margin:18px 0 10px 0;padding-left:8px;border-left:3px solid #f08c00;line-height:1.45;">最后提醒一句</h3>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">以上赶场尾数是按老规矩和系统排期整理的，个别乡镇集市习惯可能有调整，<strong style="color:#c92a2a;font-weight:700;">出摊前最好跟当地熟人再核一眼</strong>。天气有分歧的日子，以现场天色为准，别硬扛。</p>
+<p style="margin:0 0 14px 0;font-size:16px;line-height:1.85;color:#2c3e50;">我是天天在凤翔大道和中心菜市场溜达的老乡，有啥想打听的，留言或者找小助手。</p>
 <section style="margin:24px 0 8px 0;padding:14px 16px;background:#f8f9fa;border:1px solid #d3e5db;border-radius:8px;">
   <p style="margin:0 0 6px 0;font-size:15px;font-weight:700;color:#0f5132;">📍 来凤市井雷达 · 免费便民共创</p>
   <p style="margin:0;font-size:14px;line-height:1.75;color:#495057;">
